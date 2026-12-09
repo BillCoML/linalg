@@ -4,7 +4,7 @@ import numpy as np
 def proj(a: np.array, b: np.array):
     '''
     Project vector a on b
-    Source of math: https://en.wikipedia.org/wiki/Gram–Schmidt_process
+        Source of math: https://en.wikipedia.org/wiki/Gram–Schmidt_process
     '''
     return (a @ b) / (b @ b) * b
 
@@ -22,8 +22,8 @@ def normalize(A, tol = 1e-6):
 def gram_schmidt(V: np.array):
     '''
     Resulting matrix has orthogonal columns using Gram-Schmidt process
-
     If matrix is n x m and n < m, then at least m - n columns are 0.
+        Source: https://en.wikipedia.org/wiki/Gram–Schmidt_process
     '''
     m, n = V.shape
     U = np.zeros((n, m), dtype=float)

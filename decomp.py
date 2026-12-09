@@ -1,7 +1,6 @@
 import numpy as np
 
 from basics import (
-    proj, 
     normalize,
     gram_schmidt
 )
