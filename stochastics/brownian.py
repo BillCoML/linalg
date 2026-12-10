@@ -15,7 +15,7 @@ def rw_rvs(steps: int, start: int = 0, p: float = 0.5):
 
 
 
-def bm_rvs(steps: int, start: int = 0, p: float = 0.5, eps = 1e-2, d_coef = 1, paths = 1, details = True):
+def bm_rw_rvs(steps: int, start: int = 0, p: float = 0.5, eps = 1e-2, d_coef = 1, paths = 1, details = True):
     '''
     Generate a Brownian Motion using Random Walk.
 
