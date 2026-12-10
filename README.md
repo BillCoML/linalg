@@ -1,0 +1,3 @@
+Attempt to reconstruct many math functions without using the libraries.
+
+P/S: Still use basic ops in numpy tho...

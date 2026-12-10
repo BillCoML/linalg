@@ -1,6 +1,6 @@
 import numpy as np
 
-from basics import (
+from linalg.basics import (
     normalize,
     gram_schmidt
 )

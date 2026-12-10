@@ -7,7 +7,7 @@ Markov Chain is a rich topic, generally divided into 2 types:
 
 import numpy as np
 
-#. Stationary Distribution for Discrete
+#. Stationary Distribution (DTMC)
 def mc_stationary_discrete(P: np.array, max_iter: int = None):
     '''
     Find stationary distribution in DTMC
@@ -38,7 +38,7 @@ def mc_stationary_discrete(P: np.array, max_iter: int = None):
 
 
 
-#. Stationary Distribution for Continuous
+#. Stationary Distribution (CTMC)
 def mc_stationary_continuous(Q: np.array):
     '''pi @ Q = 0 <==> pi @ P(t) = pi for all t'''
     n = len(Q)
@@ -50,18 +50,41 @@ def mc_stationary_continuous(Q: np.array):
     return pi
 
 
+
+#. Transition Probability (DTMC)
+def transition_prob_discrete(P: np.array, n_steps: int = 1):
+    '''E.g P(X_3 = 2 | X_0 = 1) using transition matrix.'''
+    p = np.eye(len(P))
+
+    for _ in range(n_steps):
+        p = p @ P
+
+    return p
+
+
+#. Transition Probability (CTMC)
+def transition_prob_continuous(Q: np.array, t: float, max_iter = 1000, atol = 1e-8):
+    '''E.g P(X_2.1 = 2 | X_0 = 3)'''
+    q = np.eye(len(Q))
+    A = np.eye(len(Q))
+
+    for i in range(1, max_iter + 1):
+        A = A @ (Q * t) / i
+        q += A
+
+        if np.linalg.norm(A, ord=np.inf) < atol:
+            return q
+
+    raise RuntimeError("Taylor series did not converge.")
+
+
     
 #. Check if a Markov Chain is reversible (both CTMC and DTMC)
 def is_reversible(P: np.array, discrete = True, atol = 1e-8):
-    '''
-    Using detailed balance to check for reversibility
-    '''
+    '''Using detailed balance to check for reversibility'''
 
     #Find stationary distribution
-    if discrete:
-        pi = mc_stationary_discrete(P)
-    else:
-        pi = mc_stationary_continuous(P)
+    pi = mc_stationary_discrete(P) if discrete else mc_stationary_continuous(P)
 
     n = len(P)
 
@@ -73,7 +96,10 @@ def is_reversible(P: np.array, discrete = True, atol = 1e-8):
 
     return True
 
+
 #. Metropolis-Hastings using Detailed Balance in DTMC
+
+
 
 
 
