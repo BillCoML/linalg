@@ -52,7 +52,7 @@ def mc_stationary_continuous(Q: np.array):
 
 
 #. Transition Probability (DTMC)
-def transition_prob_discrete(P: np.array, n_steps: int = 1):
+def transition_prob_discrete(P: np.array, n_steps: int):
     '''E.g P(X_3 = 2 | X_0 = 1) using transition matrix.'''
     p = np.eye(len(P))
 
@@ -73,6 +73,7 @@ def transition_prob_continuous(Q: np.array, t: float, max_iter = 1000, atol = 1e
         q += A
 
         if np.linalg.norm(A, ord=np.inf) < atol:
+            print(f'Converged @it', i)
             return q
 
     raise RuntimeError("Taylor series did not converge.")
@@ -98,7 +99,13 @@ def is_reversible(P: np.array, discrete = True, atol = 1e-8):
 
 
 #. Metropolis-Hastings using Detailed Balance in DTMC
+A = np.array([
+    [-3, 3, 0],
+    [0, -3, 3],
+    [0, 0, 0]
+])
 
+print(transition_prob_continuous(A, 0.03, atol=1e-12))
 
 
 
