@@ -15,7 +15,7 @@ def rw_rvs(steps: int, start: int = 0, p: float = 0.5):
 
 
 
-def bm_rvs(steps: int, start: int = 0, p: float = 0.5, eps = 1e-2, paths = 1, details = True):
+def bm_rvs(steps: int, start: int = 0, p: float = 0.5, eps = 1e-2, d_coef = 1, paths = 1, details = True):
     '''
     Generate a Brownian Motion using Random Walk.
 
@@ -31,15 +31,16 @@ def bm_rvs(steps: int, start: int = 0, p: float = 0.5, eps = 1e-2, paths = 1, de
 
     rw_steps = int(steps / eps**2)
 
-    bm = np.array([eps * rw_rvs(steps=rw_steps, start=start, p=p)
+    bm = np.array([d_coef * eps * rw_rvs(steps=rw_steps, start=start, p=p)
                    for _ in range(paths)]) \
                    .squeeze()
 
     if details:
 
-        print(f"RW steps: {rw_steps}")
+        print(f"Generated {rw_steps} RW steps")
         print(f"Brownian time increment: {eps**2}")
         print(f"Brownian time horizon: {rw_steps * eps**2}")
+        print(f"Diffusion Coef: {d_coef}")
         print(f"Number of paths: {paths}")
 
         if p == 0.5 and start == 0:
